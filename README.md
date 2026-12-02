@@ -1,17 +1,27 @@
 # shop-sync
 
-I needed a way to keep two shops in sync — products, prices, stock, photos, whether something is published or not. So this is it: a small Python script that talks to two shop APIs and makes the second one match the first. No dependencies, just Python.
+Syncs two online shops with each other: products, prices, stock, photos and publication status. Written in Python with REST APIs, no extra dependencies.
+
+## Run
 
 ```bash
 python3 demo.py
 ```
 
-That spins up two fake shops, syncs them and prints what happened. Tests are plain unittest:
+The demo builds two fake shops, syncs them and shows the result. For the tests:
 
 ```bash
 python3 -m unittest
 ```
 
-Everything is matched by `sku`. If something didn't change it's left alone, if it changed it gets updated, new stuff gets created and removed stuff gets deleted. Every step is logged, and if the server errors halfway through it retries a few times, waiting a bit longer each time. There's also a `--dry-run` that just tells you what would change, without changing anything.
+## What's inside
 
-One thing to know: the shops here are fake, they exist so you can see it run. Point it at a real shop and only the API client changes — the sync itself stays the same. And it only syncs one way, source to destination.
+- Compares the two shops by `sku`: unchanged items are skipped, changed ones updated, new ones created, removed ones deleted
+- Logs everything it does
+- If the server fails mid-sync, it retries a few times (with a longer wait each time)
+- A dry-run mode that only shows what would change, without changing anything
+- 14 tests
+
+## What it's not
+
+The shops here are fake. For a real shop only the API client layer changes; the sync logic, retry and logging stay the same. Sync is one-way (source to destination).
