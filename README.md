@@ -1,27 +1,27 @@
-# shop-sync-demo
+# shop-sync
 
-دو تا فروشگاه آنلاین رو با هم سینک می‌کنه: محصول، قیمت، موجودی، عکس و وضعیت انتشار. با پایتون و REST API نوشته شده، بدون هیچ کتابخونه‌ی اضافه‌ای.
+Syncs two online shops with each other: products, prices, stock, photos and publication status. Written in Python with REST APIs, no extra dependencies.
 
-## اجرا
+## Run
 
 ```bash
 python3 demo.py
 ```
 
-دمو دو تا فروشگاه ساختگی می‌سازه، سینکشون می‌کنه و نتیجه رو نشون می‌ده. برای تست‌ها:
+The demo builds two fake shops, syncs them and shows the result. For the tests:
 
 ```bash
 python3 -m unittest
 ```
 
-## چی داره
+## What's inside
 
-- مقایسه‌ی دو فروشگاه بر اساس `sku`: چیزی که عوض نشده رد می‌شه، چیزی که عوض شده آپدیت می‌شه، چیزی که اضافه شده ساخته می‌شه، چیزی که حذف شده پاک می‌شه
-- لاگ هر کاری که می‌کنه
-- اگه سرور وسط کار خطا بده، چند بار دیگه تلاش می‌کنه (با فاصله‌ی بیشتر هر بار)
-- حالت dry-run که فقط نشون می‌ده چی عوض می‌شد، بدون اینکه چیزی رو عوض کنه
-- ۱۴ تا تست
+- Compares the two shops by `sku`: unchanged items are skipped, changed ones updated, new ones created, removed ones deleted
+- Logs everything it does
+- If the server fails mid-sync, it retries a few times (with a longer wait each time)
+- A dry-run mode that only shows what would change, without changing anything
+- 14 tests
 
-## چی نیست
+## What it's not
 
-فروشگاه‌های این دمو ساختگی‌ان. برای فروشگاه واقعی فقط لایه‌ی اتصال به API عوض می‌شه؛ منطق سینک، retry و لاگ همونه. سینک یک‌طرفه‌ست (مبدا به مقصد).
+The shops here are fake. For a real shop only the API client layer changes; the sync logic, retry and logging stay the same. Sync is one-way (source to destination).
