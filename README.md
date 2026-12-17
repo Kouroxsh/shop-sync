@@ -2,6 +2,12 @@
 
 Syncs two online shops with each other: products, prices, stock, photos and publication status. Written in Python with REST APIs, no extra dependencies.
 
+## Demo
+
+![Recorded local demo result](docs/preview.png)
+
+[Scenario, test results and reproduction steps](docs/DEMO.md).
+
 ## Run
 
 ```bash
